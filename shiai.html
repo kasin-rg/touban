@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>掃除機・デッキの記録</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;color:#333;background:#fff;font-size:16px;line-height:1.5;padding:10px 10px 90px;max-width:760px;margin:auto;word-break:auto-phrase;-webkit-text-size-adjust:100%}
+h1{background:#e2ddf3;border:1px solid #c5c3cc;font-size:20px;padding:11px 12px 9px}h1 small{display:block;font-size:14px;font-weight:400}
+h2{font-size:17px;color:#4d3d73;border-left:5px solid #b9a6dc;padding-left:8px;margin:22px 0 10px}
+button{font:700 16px sans-serif;color:#333;border:1px solid #b9a6dc;background:#fff;border-radius:9px;padding:12px;cursor:pointer}
+.o{background:#6d56a3;color:#fff;border-color:#6d56a3}#add{display:block;width:100%;margin-top:14px;font-size:17px}
+.c{border:1px solid #c5c3cc;margin-bottom:12px}.c .h{background:#e2e5ea;display:flex;align-items:center;gap:8px;padding:7px 8px 7px 11px;font-weight:700}.c .h div{flex:1;min-width:0}.c .h button{padding:7px 14px;font-size:14px}
+.c .d{font-size:19px}.c .n{font-size:14px}.c p{padding:8px 11px;border-top:1px solid #dcd9e2;display:flex}.c p b{flex:0 0 74px;font-size:14px;line-height:1.75;color:#4d3d73}.c p span{font-weight:700;font-size:17px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td{border:1px solid #c5c3cc;text-align:center;padding:8px 2px;font-size:15px;font-weight:700}tr:first-child td,td:first-child{background:#e2e5ea;font-size:14px}
+#z{color:#6b5a8e;padding:14px 4px}#w{padding:60px 0;text-align:center;color:#6b5a8e}
+#m{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#4d3d73;color:#fff;text-align:center;padding:13px 10px;font-weight:700;display:none}
+dialog{border:0;border-radius:14px;padding:18px;margin:auto;width:min(350px,92vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#0006}
+dialog h3{font-size:18px;margin-bottom:8px}label{display:block;font-size:14px;font-weight:700;color:#4d3d73;margin-top:10px}input,select{display:block;width:100%;font:16px sans-serif;padding:10px;border:1px solid #b9a6dc;border-radius:9px;background:#fff;color:#333;min-height:44px}
+dialog button{width:100%;margin-top:8px;border-color:#e2e5ea;background:#e2e5ea}dialog .o{background:#6d56a3;border-color:#6d56a3;margin-top:18px}dialog .x{background:#fff;color:#a33a55;border-color:#e3b5c1}#er{color:#a33a55;font-weight:700;font-size:15px;margin-top:10px}
+</style></head><body>
+<div id="w">読みこんでいます…</div><div id="a"></div><div id="m"></div><dialog id="d"></dialog>
+<script>
+var API='https://script.google.com/macros/s/AKfycbyUjS2wSzKHHOeBak1aRZ7cR4BE1NrlToS7tuaQiinWPzVKEjmDlkP_f6uUPVTwrQBK/exec';
+var KEY=location.hash.slice(1),S=null,busy=false,$=function(i){return document.getElementById(i)};
+function post(f,a,ok,ng){fetch(API,{method:'POST',credentials:'omit',keepalive:true,body:JSON.stringify([f,a,KEY])}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.err);return j.ok}).then(ok,ng)}
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(t,ms){$('m').textContent=t;$('m').style.display=t?'block':'none';clearTimeout(msg.t);if(ms)msg.t=setTimeout(function(){msg('')},ms)}
+function lab(y){var d=new Date(Date.UTC(+y.slice(0,4),+y.slice(4,6)-1,+y.slice(6)));return +y.slice(4,6)+'/'+ +y.slice(6)+'（'+'日月火水木金土'.charAt(d.getUTCDay())+'）'}
+function cnt(n,k){return S.list.filter(function(r){return k?r[4]===n:(r[2]===n||r[3]===n)}).length}
+function draw(s){S=s;var L=s.list.slice().reverse(),yy='',x='<h1>掃除機・デッキの記録<small>試合で持ち運んだ人を残すページです</small></h1><button id="add" class="o">＋ 記録を足す</button><h2>これまでの記録</h2>';
+ if(!L.length)x+='<div id="z">まだ記録はありません。</div>';
+ L.forEach(function(r,k){x+='<div class="c"><div class="h"><div><span class="d">'+(r[0].slice(0,4)!==s.today.slice(0,4)?r[0].slice(0,4)+'年 ':'')+lab(r[0])+'</span>'+(r[1]?'<div class="n">'+e(r[1])+'</div>':'')+'</div><button data-k="'+(s.list.length-1-k)+'">直す</button></div><p><b>掃除機</b><span>'+(e([r[2],r[3]].filter(String).join('、'))||'―')+'</span></p><p><b>デッキ</b><span>'+(e(r[4])||'―')+'</span></p></div>'});
+ x+='<h2>持ち運んだ回数</h2><table><tr><td>名前</td><td>掃除機</td><td>デッキ</td></tr>'+s.names.map(function(n){return '<tr><td>'+e(n)+'</td><td>'+cnt(n,0)+'</td><td>'+cnt(n,1)+'</td></tr>'}).join('')+'</table>';
+ $('a').innerHTML=x;$('w').style.display='none'}
+function sel(i,v,k){var N=S.names.slice();if(v&&N.indexOf(v)<0)N.push(v);return '<select id="'+i+'"><option value="">えらぶ</option>'+N.map(function(n){return '<option value="'+e(n)+'"'+(n===v?' selected':'')+'>'+e(n)+'（'+cnt(n,k)+'回）</option>'}).join('')+'</select>'}
+var T={CHANGED:'ほかの人が先に直していました。新しい表で、もう一度お願いします。',FULL:'いっぱいで足せません。'};
+function send(f,a,t){busy=true;msg('保存しています…');post(f,a,function(s){busy=false;draw(s);msg(t,2500)},function(er){busy=false;load(T[er&&er.message]||'保存できませんでした。少し待って、もう一度お願いします。')})}
+function form(old){var r=old||['','','','',''],d=$('d'),y=r[0]||S.today;
+ d.innerHTML='<h3>'+(old?'記録を直す':'記録を足す')+'</h3><label>試合の日<input id="f0" type="date" value="'+y.slice(0,4)+'-'+y.slice(4,6)+'-'+y.slice(6)+'"></label><label>試合の名前（なくても大丈夫です）<input id="f1" maxlength="30" value="'+e(r[1])+'"></label><label>掃除機 1人目'+sel('f2',r[2],0)+'</label><label>掃除機 2人目'+sel('f3',r[3],0)+'</label><label>デッキ'+sel('f4',r[4],1)+'</label><div id="er"></div><button class="o" id="ok">保存する</button>'+(old?'<button class="x" id="del">この記録を消す</button>':'')+'<button id="no">やめる</button>';
+ $('no').onclick=function(){d.close()};
+ $('ok').onclick=function(){var v=[0,1,2,3,4].map(function(i){return $('f'+i).value.trim()}),p=v.slice(2).filter(String);v[0]=v[0].replace(/-/g,'');
+  var t=!v[0]?'試合の日をえらんでください。':!p.length?'持ち運んだ人をえらんでください。':v[2]&&v[2]===v[3]?'掃除機の1人目と2人目が同じ名前です。':'';
+  if(t){$('er').textContent=t;return}d.close();send('saveRec',[old||null,v],old?'直しました':'記録しました')};
+ if(old)$('del').onclick=function(){if(this.dataset.y){d.close();send('delRec',[old],'消しました')}else{this.dataset.y=1;this.textContent='本当に消す'}};
+ d.showModal()}
+function load(t){post('getRec',[],function(s){if(busy)return;draw(s);msg(t||'',t?6000:0)},function(er){if(t)msg(t,6000);if(!S)$('w').textContent=er&&er.message==='KEY'?'送られてきたリンクから開いてください。':'開けませんでした。少し待って、開き直してください。'})}
+$('a').onclick=function(ev){var b=ev.target.closest('button');if(!b||busy)return;form(b.dataset.k!=null?S.list[+b.dataset.k]:null)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!busy&&S&&!$('d').open)load()});
+if(KEY)load();else $('w').textContent='送られてきたリンクから開いてください。';
+</script></body></html>
